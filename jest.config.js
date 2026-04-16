@@ -1,3 +1,9 @@
+const rnPreset = require('@react-native/jest-preset');
+
 module.exports = {
-  preset: '@react-native/jest-preset',
+  ...rnPreset,
+  transform: {
+    '^.+\\.(js|jsx|ts|tsx)$': require.resolve('babel-jest'),
+    ...rnPreset.transform,
+  },
 };
